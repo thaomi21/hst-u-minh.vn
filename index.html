@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ sinh thái U Minh - Khám phá Di sản Rừng Tràm Đất Than Bùn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#0a1f16',
+                            900: '#123325',
+                            800: '#1a4734',
+                            700: '#235e45',
+                            600: '#2e7858',
+                            500: '#3d966f',
+                            100: '#e6f4ed',
+                            50: '#f3faf6',
+                        },
+                        moss: {
+                            600: '#5c6b3c',
+                            500: '#74874b',
+                            100: '#f0f3e8',
+                        },
+                        peat: {
+                            900: '#2c1e14',
+                            800: '#453020',
+                            700: '#5e422c',
+                            600: '#7a573b',
+                            100: '#f5efe9',
+                            50: '#faf7f4',
+                        },
+                        honey: {
+                            600: '#b87614',
+                            500: '#d99121',
+                            400: '#eab049',
+                            100: '#fcf3e1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles & subtle nature textures */
+        body {
+            background-color: #faf9f5;
+            color: #1c2420;
+        }
+        .hero-pattern {
+            background-color: #123325;
+            background-image: radial-gradient(circle at 15% 50%, rgba(46, 120, 88, 0.35) 0%, transparent 50%),
+                              radial-gradient(circle at 85% 30%, rgba(217, 145, 33, 0.2) 0%, transparent 45%),
+                              linear-gradient(135deg, #0a1f16 0%, #163d2c 55%, #243b24 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -6px rgba(18, 51, 37, 0.12);
+        }
+        .tab-active {
+            background-color: #1a4734;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(26, 71, 52, 0.25);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f0ea;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8fa399;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2e7858;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest-600 selection:text-white">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-forest-900/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-forest-800 to-forest-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom Melaleuca Leaf & Peatland SVG Icon -->
+                        <svg class="w-6 h-6 text-honey-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22v-9" />
+                            <path d="M12 13C7 13 4 9.5 4 5c4.5 0 8 3 8 8Z" fill="currentColor" fill-opacity="0.25"/>
+                            <path d="M12 13c5 0 8-3.5 8-8-4.5 0-8 3-8 8Z" fill="currentColor" fill-opacity="0.25"/>
+                            <path d="M12 17c-3.5 0-6-2.5-6-5.5 3.2 0 6 2.2 6 5.5Z" />
+                            <path d="M12 17c3.5 0 6-2.5 6-5.5-3.2 0-6 2.2-6 5.5Z" />
+                            <path d="M4 22h16" stroke="#eab049" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-forest-900 block leading-none">
+                            Hệ sinh thái U Minh
+                        </span>
+                        <span class="text-[11px] md:text-xs font-medium text-peat-600 tracking-wide">
+                            Rừng Tràm Đất Than Bùn ĐBSCL
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">Tổng quan</a>
+                    <a href="#kham-pha-hai-vung" onclick="setRegionFilter('thuong')" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">U Minh Thượng</a>
+                    <a href="#kham-pha-hai-vung" onclick="setRegionFilter('ha')" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">U Minh Hạ</a>
+                    <a href="#so-sanh" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">Đối chiếu sinh thái</a>
+                    <a href="#sinh-vat" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-forest-800 text-white hover:bg-forest-700 shadow-sm transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-honey-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        Tra cứu loài
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-forest-900 hover:bg-forest-50 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#tong-quan" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-forest-50">Tổng quan sinh thái</a>
+            <a href="#kham-pha-hai-vung" onclick="setRegionFilter('thuong')" class="block px-3 py-2.5 rounded-lg text-base font-medium text-forest-800 hover:bg-forest-50">VQG U Minh Thượng (An Giang)</a>
+            <a href="#kham-pha-hai-vung" onclick="setRegionFilter('ha')" class="block px-3 py-2.5 rounded-lg text-base font-medium text-peat-800 hover:bg-peat-50">VQG U Minh Hạ (Cà Mau)</a>
+            <a href="#so-sanh" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-forest-50">Bảng đối chiếu U Minh Thượng & Hạ</a>
+            <a href="#sinh-vat" class="block px-3 py-2.5 rounded-lg text-base font-semibold bg-forest-800 text-white text-center mt-2">Thư viện Động Thực Vật</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="hero-pattern relative overflow-hidden text-white pt-14 pb-20 md:pt-24 md:pb-28">
+        <!-- Decorative Background SVG Waves & Foliage -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none" preserveAspectRatio="none">
+                <path d="M-100 450 C 250 320, 550 550, 900 420 C 1200 310, 1380 460, 1550 380 L 1550 650 L -100 650 Z" fill="#eab049"/>
+                <path d="M-100 520 C 300 420, 650 600, 1050 480 C 1300 400, 1450 520, 1600 480 L 1600 650 L -100 650 Z" fill="#3d966f"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-honey-400 text-xs sm:
